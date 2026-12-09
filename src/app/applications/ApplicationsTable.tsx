@@ -101,6 +101,13 @@ function DeleteApplicationButton({ applicationId }: { applicationId: string }) {
 export default function ApplicationsTable({
   applications,
 }: ApplicationsTableProps) {
+
+  const [sortBy, setSortBy] = useState("newest");
+
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 3;
+
+
   const [search, setSearch] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
 
@@ -115,6 +122,27 @@ export default function ApplicationsTable({
     return matchesSearch && matchesStatus;
   });
 
+const sortedApplications = [...filteredApplications].sort((a, b) => {
+  switch (sortBy) {
+    case "oldest":
+      return new Date(a.date).getTime() - new Date(b.date).getTime();
+
+    case "company":
+      return a.company.localeCompare(b.company);
+
+    case "status":
+      return a.status.localeCompare(b.status);
+
+    default:
+      return new Date(b.date).getTime() - new Date(a.date).getTime();
+  }
+});
+
+  const totalPages = Math.ceil(sortedApplications.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+
+  const paginatedApplications = sortedApplications.slice(startIndex, startIndex + itemsPerPage);
+
   return (
     <div className="space-y-4">
       <div className="relative max-w-md">
@@ -125,7 +153,10 @@ export default function ApplicationsTable({
         <input
           type="search"
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setCurrentPage(1);
+          }}
           placeholder="Search company or role..."
           className="w-full rounded-lg border border-slate-800 bg-slate-900 py-3 pl-10 pr-4 text-sm outline-none placeholder:text-slate-500 focus:border-blue-500"
         />
@@ -145,7 +176,22 @@ export default function ApplicationsTable({
             {status}
           </button>
         ))}
+
+        <select
+  value={sortBy}
+  onChange={(e) => {
+    setSortBy(e.target.value);
+    setCurrentPage(1);
+  }}
+  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-300 outline-none focus:border-blue-500"
+>
+  <option value="newest">Newest first</option>
+  <option value="oldest">Oldest first</option>
+  <option value="company">Company name</option>
+  <option value="status">Status</option>
+</select>
       </div>
+
 
       <section className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/40">
         <div className="flex items-center justify-between border-b border-slate-800 p-5">
@@ -176,7 +222,7 @@ export default function ApplicationsTable({
               </thead>
 
               <tbody>
-                {filteredApplications.map((application) => (
+                {paginatedApplications.map((application) => (
                   <tr
                     key={application.id}
                     className="border-t border-slate-800 transition-colors hover:bg-slate-800/40"
@@ -238,6 +284,25 @@ export default function ApplicationsTable({
                 ))}
               </tbody>
             </table>
+
+            <div className="mt-6 flex items-center justify-between">
+              <p className="text-sm text-slate-400">
+                showing {filteredApplications.length === 0 ? 0 : startIndex + 1} - {Math.min(startIndex + itemsPerPage, filteredApplications.length)} of{" "} {filteredApplications.length} applications
+              </p>
+              <div className="flex items-center gap-2">
+                <button className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40">Previous
+                </button>
+                <span className="px-2 text-sm text-slate-300">
+                  {currentPage} / {Math.max(totalPages, 1)}
+                </span>
+                <button
+                  onClick={() => setCurrentPage((page) => page + 1)}
+                  disabled={currentPage >= totalPages}
+                  className="rounded-lg border border-slate-700 px-3 py-3 text-slate-300 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40">
+                  Next
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </section>

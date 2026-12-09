@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import EditApplicationModal from "../EditApplicationModal";
 
 type ApplicationDetailsPageProps = {
   params: Promise<{
@@ -43,6 +44,11 @@ export default async function ApplicationDetailsPage({
     notFound();
   }
 
+  const editableApplication = {
+    ...application,
+    date: application.appliedAt,
+  };
+
   const formattedDate = new Date(application.appliedAt).toLocaleDateString(
     "en-US",
     {
@@ -55,7 +61,6 @@ export default async function ApplicationDetailsPage({
   return (
     <div className="min-h-screen bg-slate-950 px-4 py-6 text-white sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-6xl space-y-8 pb-10">
-        {/* Page navigation */}
         <div>
           <Link
             href="/applications"
@@ -66,7 +71,6 @@ export default async function ApplicationDetailsPage({
           </Link>
         </div>
 
-        {/* Application header */}
         <div className="rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#182338] to-[#111827] p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
             <div className="space-y-4">
@@ -97,10 +101,13 @@ export default async function ApplicationDetailsPage({
             >
               {application.status}
             </span>
+
+            <div className="">
+              <EditApplicationModal application={editableApplication} />
+            </div>
           </div>
         </div>
 
-        {/* Application information */}
         <section className="space-y-4">
           <div>
             <h2 className="text-lg font-semibold text-white">
@@ -112,7 +119,6 @@ export default async function ApplicationDetailsPage({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Location */}
             <div className="rounded-xl border border-white/[0.08] bg-[#111827] p-5">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10">
                 <MapPin size={19} className="text-blue-400" />
@@ -124,7 +130,6 @@ export default async function ApplicationDetailsPage({
               </p>
             </div>
 
-            {/* Applied date */}
             <div className="rounded-xl border border-white/[0.08] bg-[#111827] p-5">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-500/10">
                 <CalendarDays size={19} className="text-violet-400" />
@@ -134,7 +139,6 @@ export default async function ApplicationDetailsPage({
               <p className="mt-2 font-medium text-white">{formattedDate}</p>
             </div>
 
-            {/* Status */}
             <div className="rounded-xl border border-white/[0.08] bg-[#111827] p-5">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10">
                 <BriefcaseBusiness size={19} className="text-emerald-400" />
@@ -148,7 +152,6 @@ export default async function ApplicationDetailsPage({
           </div>
         </section>
 
-        {/* Job URL */}
         <section className="rounded-xl border border-white/[0.08] bg-[#111827] p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10">
@@ -186,7 +189,6 @@ export default async function ApplicationDetailsPage({
           )}
         </section>
 
-        {/* Notes */}
         <section className="rounded-xl border border-white/[0.08] bg-[#111827] p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10">

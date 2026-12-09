@@ -4,6 +4,7 @@ import { useEffect, useState, useActionState } from "react";
 import { Pencil, X } from "lucide-react";
 import { updateApplication, type UpdateApplicationState } from "./actions";
 import type { Application } from "./ApplicationsTable";
+import { useRouter } from "next/navigation";
 
 const initialState: UpdateApplicationState = {
   success: false,
@@ -20,6 +21,7 @@ const statuses = [
 ];
 
 export default function EditApplicationModal({ application }: { application: Application }) {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
 
   const [state, formAction, isPending] = useActionState(
@@ -28,10 +30,11 @@ export default function EditApplicationModal({ application }: { application: App
   );
 
   useEffect(() => {
-    if (state.success) {
-      setIsOpen(false);
-    }
-  }, [state.success]);
+  if (state.success) {
+    setIsOpen(false);
+    router.refresh();
+  }
+}, [state, router]);
 
   return (
     <>
