@@ -4,7 +4,7 @@ import { connectDB } from "@/lib/db";
 
 import { getSession } from "@/lib/get-session";
 import { revalidatePath } from "next/cache";
-import Application from "../models/application";
+import Application from "../../models/application";
 
 export type CreateApplicationState = {
   success: boolean;
