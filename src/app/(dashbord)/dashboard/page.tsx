@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { getDashBoardStats } from "@/lib/dashboard-service";
+import StatusChart from "./StatusChart";
 
 async function DashboardContent() {
   const dashboard = await getDashBoardStats();
@@ -145,6 +146,17 @@ async function DashboardContent() {
           </table>
         </div>
       </section>
+<section className="rounded-xl border border-slate-800 bg-slate-900/40 p-5">
+  <div className="mb-4">
+    <h2 className="font-semibold">Application Status</h2>
+    <p className="mt-1 text-sm text-slate-400">
+      Breakdown of your applications by status.
+    </p>
+  </div>
+
+  <StatusChart data={dashboard.statusBreakdown} />
+</section>
+
     </div>
   );
 }

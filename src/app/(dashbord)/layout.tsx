@@ -7,10 +7,29 @@ import {
   LayoutDashboard,
   Settings,
 } from "lucide-react";
+import { Suspense } from "react";
 
 import { getSession } from "@/lib/get-session";
 
-export default async function DashboardLayout({
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-slate-950" />
+      }
+    >
+      <AuthenticatedDashboardLayout>
+        {children}
+      </AuthenticatedDashboardLayout>
+    </Suspense>
+  );
+}
+
+async function AuthenticatedDashboardLayout({
   children,
 }: {
   children: React.ReactNode;
