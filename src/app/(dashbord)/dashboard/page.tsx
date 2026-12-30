@@ -50,7 +50,7 @@ async function DashboardContent() {
         </p>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
 
@@ -90,8 +90,9 @@ async function DashboardContent() {
           </Link>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+<div className="w-full overflow-x-auto">
+
+  <table className="w-full min-w-[650px] text-left">
             <thead className="bg-slate-900 text-slate-400">
               <tr>
                 <th className="px-5 py-3 font-medium">Company / Role</th>

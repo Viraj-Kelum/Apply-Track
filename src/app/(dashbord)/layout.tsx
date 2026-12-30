@@ -81,6 +81,23 @@ async function AuthenticatedDashboardLayout({
         </div>
       </aside>
 
+      <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t border-slate-800 bg-slate-950 px-2 py-3 md:hidden">
+        <Link href="/dashboard" className="flex flex-col items-center gap-1 text-xs text-slate-400">
+          <LayoutDashboard size={20} />
+          Dashboard
+        </Link>
+
+        <Link href="/applications" className="flex flex-col items-center gap-1 text-xs text-slate-400">
+          <BriefcaseBusiness size={20} />
+          Applications
+        </Link>
+
+        <Link href="/settings" className="flex flex-col items-center gap-1 text-xs text-slate-400">
+          <Settings size={20} />
+          Settings
+        </Link>
+      </nav>
+
       <div className="md:pl-64">
         <header className="flex h-16 items-center justify-between border-b border-slate-800 px-5 md:px-8">
           <div>
@@ -89,15 +106,16 @@ async function AuthenticatedDashboardLayout({
           </div>
 
           <Link
-            href="/applications/new"
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium hover:bg-blue-500"
+            href="/applications"
+            className="flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium hover:bg-blue-500"
           >
             <CirclePlus size={17} />
-            <span>New application</span>
+            <span className="hidden sm:inline">New application</span>
+            <span className="sm:hidden">Add</span>
           </Link>
         </header>
 
-        <main className="p-5 md:p-8">
+        <main className="p-5 pb-24 md:p-8">
           {children}
         </main>
       </div>

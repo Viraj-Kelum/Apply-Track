@@ -39,7 +39,7 @@ export default function LogoutButton() {
     return (
         <div className="space-y-3">
             {error && <p className="text-sm text-red-400">{error}</p>}
-            <button type="button" onClick={handleLogout} disabled={loading} className="rounded-lg border border-red-500/30 bg">
+            <button type="button" onClick={handleLogout} disabled={loading} className="rounded-lg  bg-red-500 px-4 py-1">
                 {loading ?"Logging out" :"Log Out"}
             </button>
         </div>
