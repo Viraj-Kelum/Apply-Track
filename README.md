@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ApplyTrack – Job Application Tracker
+
+ApplyTrack is a full-stack job application management platform built with Next.js. It helps users organize their job applications, track recruitment progress, manage application records, and monitor their job search through an interactive dashboard.
+
+## Features
+
+- **Authentication:** User registration, login, logout, and protected routes.
+- **Dashboard:** Overview of total applications, interviews, offers, and response rate.
+- **Application Management:** Create, view, update, and delete job applications.
+- **Application Tracking:** Track statuses such as Applied, Under Review, Interview, Offer, and Rejected.
+- **Search and Filtering:** Find applications and filter them by status.
+- **Sorting and Pagination:** Organize application records.
+- **Application Details:** View job information, application dates, job links, and personal notes.
+- **Profile Management:** Update account profile information.
+- **Data Security:** Restrict application access to the authenticated owner.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | Full-stack React framework |
+| React | User interface |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling and responsive UI |
+| MongoDB | Database |
+| Mongoose | Database modeling and queries |
+| Better Auth | Authentication |
+| Recharts | Dashboard charts |
+| Lucide React | Icons |
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── (dashbord)/
+│   │   ├── applications/
+│   │   │   ├── [id]/
+│   │   │   ├── actions.ts
+│   │   │   ├── ApplicationsTable.tsx
+│   │   │   ├── CreateApplicationForm.tsx
+│   │   │   └── EditApplicationModal.tsx
+│   │   ├── dashboard/
+│   │   │   ├── page.tsx
+│   │   │   └── StatusChart.tsx
+│   │   ├── settings/
+│   │   └── layout.tsx
+│   ├── api/
+│   │   └── auth/
+│   ├── login/
+│   ├── register/
+│   └── models/
+├── components/
+│   └── ui/
+└── lib/
+    ├── application-service.ts
+    ├── auth-client.ts
+    ├── auth.ts
+    ├── dashboard-service.ts
+    ├── db.ts
+    ├── get-session.ts
+    └── mongodb.ts
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd applytrack
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root.
+
+Configure the MongoDB connection string, Better Auth secret, and Better Auth application URL using the exact environment variable names required by the project configuration.
+
+Never commit real credentials or secrets to GitHub.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Create a production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## Application Workflow
 
-To learn more about Next.js, take a look at the following resources:
+1. Register an account or log in.
+2. Open the dashboard to view job search statistics.
+3. Add new job applications.
+4. Update application information and recruitment status.
+5. Search, filter, sort, and manage application records.
+6. View individual application details.
+7. Manage your account through Settings.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Security
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Authentication using Better Auth.
+- Protected dashboard routes.
+- Server-side form validation.
+- User-specific application queries.
+- Ownership checks for application updates and deletions.
 
-## Deploy on Vercel
+## Future Improvements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Email notifications for application updates.
+- Interview scheduling and reminders.
+- More detailed job search analytics.
+- Additional dashboard customization.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+Developed as a full-stack portfolio project to demonstrate modern web development using Next.js, TypeScript, MongoDB, and authentication.
