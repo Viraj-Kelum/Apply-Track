@@ -126,4 +126,8 @@ npm run build
 
 ## Author
 
+<<<<<<< HEAD
 Developed as a full-stack portfolio project to demonstrate modern web development using Next.js, TypeScript, MongoDB, and authentication.
+=======
+Developed as a full-stack portfolio project to demonstrate modern web development using Next.js, TypeScript, MongoDB, and authentication.
+>>>>>>> 824e301 (Update README and project configuration)
